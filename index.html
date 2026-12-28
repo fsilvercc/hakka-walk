@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>過嶺國中 華客雙語走讀地圖</title>
+<meta name="description" content="點地圖上的站點，看華客雙語影片，回答問題蓋章，集滿 8 個章領走讀證書。">
+<meta property="og:title" content="過嶺國中 華客雙語走讀地圖">
+<meta property="og:description" content="點地圖、看影片、答題蓋章，集滿 8 個章領走讀證書。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://i.ytimg.com/vi/Jx9J7hJr8H4/hqdefault.jpg">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3f78'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#1d3f78; --indigo-deep:#142d59; --sky:#a9c8ea; --red:#c9304a; --leaf:#2f6b46;
+  --petal:#e3f3ff; --land:#a9dc8c; --ink:#1b2740; --muted:#52617d; --line:#cfdaea;
+  --display:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--petal);color:var(--ink);font:400 1rem/1.75 var(--body)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{width:min(1200px,100% - 2.5rem);margin-inline:auto}
+
+header{position:relative;overflow:hidden;background:var(--indigo);color:#fff;padding-block:1.6rem 2.4rem}
+#bloom{position:absolute;right:max(230px,calc((100% - 1200px)/2 + 190px));top:0;height:100%;width:auto;overflow:visible;pointer-events:none}
+.trim{position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#e8483b 0 12.5%,#f58a1f 0 25%,#ffc928 0 37.5%,#43b05c 0 50%,#16a5a8 0 62.5%,#3a86e8 0 75%,#8b55d6 0 87.5%,#e64a97 0)}
+header .wrap{position:relative;display:flex;flex-wrap:wrap;gap:1rem 3rem;align-items:end;justify-content:space-between}
+h1{font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:1.2}
+header p{color:#e3ecf8;max-width:40em;text-wrap:pretty}
+.count{font-family:var(--display);font-size:1.25rem;color:var(--indigo-deep);background:#ffc928;text-decoration:none;border-radius:4px;padding:.5rem 1.2rem}
+.count:hover{background:#ffdc6e}
+header :focus-visible{outline-color:#fff}
+
+/* 地圖 */
+.land{background:var(--land);overflow:hidden}
+.map{position:relative;width:min(1200px,100%);margin-inline:auto}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stop{position:absolute;width:19%;padding:0;border:0;background:none;transform:translate(-50%,-100%)}
+.stop svg.art{display:block;width:100%;overflow:visible;transform-origin:50% 100%;transition:transform .18s}
+.stop:hover .art,.stop:focus-visible .art{transform:scale(1.07)}
+.stop .tag{border:3px solid var(--c);color:var(--c);position:absolute;left:50%;top:calc(100% + var(--gap));transform:translateX(-50%);white-space:nowrap;background:#fff;border-radius:4px;padding:.1rem .75rem;font-family:var(--display);font-size:clamp(1rem,1.7vw,1.25rem);line-height:1.6}
+.stop:hover .tag,.stop.done .tag{background:var(--c);color:#fff}
+.map{--gap:44px}
+.seal{display:grid;place-items:center;width:3.6rem;aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid var(--c,var(--red));color:var(--c,var(--red));font:400 1.05rem/1.15 var(--display);text-align:center;transform:rotate(-12deg)}
+.stop .seal{position:absolute;right:2%;top:-6%}
+.stop:not(.done) .seal{display:none}
+#walker{pointer-events:none}
+
+/* 走讀護照 */
+main{padding-block:clamp(2.5rem,5vw,4rem) 5rem}
+h2{font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.3}
+.lead{color:var(--muted);margin:.3rem 0 1.6rem;max-width:38em}
+.pass{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.slot{position:relative;padding:.6rem .6rem .8rem;border:0;border-radius:8px;background:var(--c);color:#fff;text-align:left}
+.shot{display:block;aspect-ratio:16/9;overflow:hidden;background:rgba(0,0,0,.25);border-radius:4px}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot .name{display:block;font-family:var(--display);font-size:1.2rem;line-height:1.4;margin-top:.7rem}
+.slot .kind{display:block;font-size:.94rem}
+.slot:hover .name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.slot .seal{position:absolute;right:.5rem;top:.5rem}
+.slot:not(.done) .seal{display:none}
+.award{margin-top:3rem;border-radius:8px;background:#ffc928;padding:1.6rem clamp(1.2rem,3vw,2.2rem)}
+.award h3{font-size:1.6rem}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem;align-items:end}
+.row label{display:grid;gap:.2rem}
+input{border:1px solid #8496b3;border-radius:4px;padding:.55rem .8rem;width:15rem;max-width:100%}
+.btn{border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);padding:.5rem 1rem;text-decoration:none;min-height:44px;line-height:1.6}
+.btn:hover{border-color:var(--indigo);background:var(--petal)}
+.btn.main{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.btn.main:hover{background:var(--indigo-deep)}
+#cert{display:block;width:min(720px,100%);height:auto;margin-top:1.4rem;border:1px solid var(--line)}
+.reset{margin-top:2rem}
+footer{position:relative;background:var(--indigo-deep);color:#e3ecf8;padding-block:2.2rem 2.8rem}
+
+/* 播放與答題 */
+dialog{width:min(1000px,100% - 1.5rem);max-height:96dvh;padding:0;border:0;border-radius:6px;background:#fff;color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(12,26,54,.86)}
+.screen{aspect-ratio:16/9;max-height:56dvh;width:100%;background:#000;display:grid;place-items:center}
+.screen iframe{width:100%;height:100%;border:0;display:block}
+.info{padding:1.1rem 1.4rem 1.4rem;border-top:8px solid var(--c)}
+.info h3{color:var(--c)}
+.info .btn.main{background:var(--c);border-color:var(--c)}
+.info .btn.main:hover{filter:brightness(.85)}
+.confetti{position:fixed;z-index:9;width:11px;height:16px;pointer-events:none}
+.info h3{font-size:clamp(1.25rem,2.4vw,1.55rem);line-height:1.45}
+.quiz{position:relative;margin-top:.5rem}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.7rem}
+.opts button{border:2px solid var(--c);border-radius:4px;background:color-mix(in srgb,var(--c) 9%,#fff);padding:.6rem .8rem;min-height:48px;font-weight:500}
+.opts button:hover:not(:disabled){background:color-mix(in srgb,var(--c) 22%,#fff)}
+.opts button:disabled{cursor:default;border-color:var(--line);background:#fff;color:var(--muted)}
+.opts .no:disabled{border-color:var(--red);background:#fdf0f2}
+.opts .yes:disabled{border-color:var(--leaf);background:#e8f3ea;color:#1c4a2f}
+.say{min-height:1.75rem;margin-top:.6rem}
+.acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.7rem}
+.acts .close{margin-left:auto}
+#big{position:absolute;right:0;top:-3.4rem;width:5.6rem;font-size:1.65rem;border-width:4px}
+#big.hit{animation:hit .38s cubic-bezier(.2,.9,.3,1)}
+@keyframes hit{from{transform:rotate(-12deg) scale(2.4);opacity:0}}
+
+@media(max-width:1100px){#bloom{display:none}}
+@media(max-width:640px){#bloom{display:block;right:0;top:auto;bottom:10px;height:4.9rem}}
+@media(max-width:820px){
+  .map{--gap:26px}
+  .stop{width:41%}
+  .pass{grid-template-columns:1fr 1fr;gap:.9rem}
+}
+@media(max-width:560px){
+  .opts{grid-template-columns:1fr}
+  .screen{max-height:36dvh}
+  .acts .close{margin-left:0}
+  .seal{width:3.1rem;font-size:.9rem}
+  #big{top:auto;bottom:-1.4rem;width:4.4rem;font-size:1.3rem}
+  .say{padding-right:5rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stop svg.art{transition:none}#big.hit{animation:none}}
+</style>
+</head>
+<body>
+<header><svg id="bloom" viewBox="0 0 520 200" aria-hidden="true"></svg><div class="trim"></div><div class="wrap">
+  <div>
+    <h1>華客雙語走讀地圖</h1>
+    <p>點地圖上的站點看影片，答對問題就能蓋章。集滿 8 個章，領取你的走讀證書。</p>
+  </div>
+  <a class="count" href="#passport" id="count"></a>
+</div></header>
+
+<div class="land"><div class="map" id="map"></div></div>
+<noscript><p class="wrap">這個網站需要開啟 JavaScript 才能使用。</p></noscript>
+
+<main class="wrap" id="passport">
+  <h2>我的走讀護照</h2>
+  <p class="lead">蓋過的章會留在這台裝置的瀏覽器裡，下次回來可以繼續。</p>
+  <div class="pass" id="pass"></div>
+  <div class="award" id="award" hidden>
+    <h3>8 個章都蓋滿了！</h3>
+    <p>輸入姓名，製作你的走讀證書。姓名只會印在證書上，不會傳送出去。</p>
+    <form class="row" id="form">
+      <label>姓名<input id="who" maxlength="12" autocomplete="off" required></label>
+      <button class="btn main">製作證書</button>
+      <a class="btn" id="save" download="走讀證書.png" hidden>下載證書</a>
+    </form>
+    <canvas id="cert" width="1600" height="1130" role="img" aria-label="走讀證書" hidden></canvas>
+  </div>
+  <button type="button" class="btn reset" id="reset">清除全部印章</button>
+</main>
+
+<footer><div class="trim"></div><div class="wrap">桃園市立過嶺國民中學</div></footer>
+
+<dialog id="player" aria-labelledby="ptitle">
+  <div class="screen" id="screen"></div>
+  <div class="info">
+    <h3 id="ptitle"></h3>
+    <div class="quiz">
+      <p id="ask"></p>
+      <div class="opts" id="opts"></div>
+      <p class="say" id="say" role="status"></p>
+      <span class="seal" id="big" aria-hidden="true" hidden>過嶺<br>走讀</span>
+    </div>
+    <div class="acts">
+      <button type="button" class="btn main" id="next">前往下一站</button>
+      <button type="button" class="btn" id="copy">複製連結</button>
+      <a class="btn" id="yt" target="_blank" rel="noopener">在 YouTube 觀看</a>
+      <button type="button" class="btn close" id="close">回到地圖</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ========================================================
+   要修改影片或題目，只改這一區。
+     id     = YouTube 網址 youtu.be/ 後面的字
+     name   = 地圖上的站名
+     kind   = 分類
+     full   = 影片完整標題（答對後顯示）
+     art    = 地圖插圖：street, tea, field, library, stage, school, hill, star
+     quiz   = 題目，可以放一題或好幾題，全部答對才蓋章
+       q    = 題目文字
+       a    = 選項
+       ok   = 正確答案是第幾個選項（從 1 開始數）
+   ======================================================== */
+const VIDEOS = [
+  { id: "Jx9J7hJr8H4", name: "北埔老街", kind: "地方走讀", art: "street",
+    full: "北埔老街｜華客雙語走讀　客家拓墾歷史與硬頸精神｜過嶺國中",
+    quiz: [
+      { q: "清朝時期，是誰帶領鄉親到北埔開墾？", a: ["吳沙", "姜秀鑾", "鄭成功"], ok: 2 },
+      { q: "客語「等路」是什麼意思？", a: ["伴手禮", "紅綠燈", "排隊"], ok: 1 }
+    ] },
+  { id: "2vF3ck7SaAs", name: "大溪老茶廠", kind: "地方走讀", art: "tea",
+    full: "大溪老茶廠｜華客雙語走讀　百年茶廠的建築與茶香｜過嶺國中",
+    quiz: [
+      { q: "大溪老茶廠過去是哪一種茶的外銷基地？", a: ["包種茶", "東方美人茶", "日東紅茶"], ok: 3 },
+      { q: "客語「日頭」是什麼意思？", a: ["日曆", "陽光", "白天"], ok: 2 }
+    ] },
+  { id: "OnXVRQy1qx4", name: "風吹過嶺", kind: "認識過嶺", art: "field",
+    full: "風吹過嶺，書香田園｜桃園市立過嶺國中 華客雙語校園介紹",
+    quiz: [
+      { q: "過嶺國中緊鄰哪一條道路？", a: ["台66線", "台61線", "台31線"], ok: 1 },
+      { q: "客語「風景當靚」是什麼意思？", a: ["風景很遠", "風景很普通", "風景很美"], ok: 3 }
+    ] },
+  { id: "hzui8AO9Fa0", name: "過嶺圖書館", kind: "認識過嶺", art: "library",
+    full: "過嶺國中圖書館 115.12.7(一) 正式開館｜夏茉老師×布魯斯 帶你逛一圈（華客雙語版）",
+    quiz: [
+      { q: "夏茉老師最喜歡圖書館的哪個位置？", a: ["階梯座位", "窗邊的吧台座位", "書架中間的小沙發"], ok: 2 },
+      { q: "客語「今晡日」是什麼意思？", a: ["今天", "明天", "昨天"], ok: 1 }
+    ] },
+  { id: "6jx7GRymnq4", name: "招生宣導", kind: "認識過嶺", art: "stage",
+    full: "【過嶺國中】讓每位孩子都有發光的舞台｜招生宣導影片（華客交織版）",
+    quiz: [
+      { q: "過嶺國中和哪一所大學合作光學實驗？", a: ["清華大學", "中原大學", "中央大學"], ok: 3 },
+      { q: "客語「煞猛」是什麼意思？", a: ["勇敢", "努力", "生氣"], ok: 2 }
+    ] },
+  { id: "o6vs1jk-LMk", name: "校園巡禮", kind: "認識過嶺", art: "school",
+    full: "看見每位孩子的過嶺國中｜華語・客語雙語校園巡禮",
+    quiz: [
+      { q: "過嶺國中用哪四個詞當作孩子的養分？", a: ["健康、主動、感恩、創新", "勤學、誠實、合作、禮貌", "健康、快樂、友愛、自信"], ok: 1 },
+      { q: "客語「後生」是什麼意思？", a: ["晚輩", "後面", "年輕"], ok: 3 }
+    ] },
+  { id: "jkA80asmIfw", name: "過界嶺的記憶", kind: "學客語，聽故事", art: "hill",
+    full: "跟著兩位老師學客語｜過界嶺的記憶・華客雙語講解版",
+    quiz: [
+      { q: "過嶺以前的地名叫什麼？", a: ["茶山林", "筀竹林", "許家莊"], ok: 2 },
+      { q: "客語「頭擺」是什麼意思？", a: ["從前", "頭頂", "第一名"], ok: 1 }
+    ] },
+  { id: "WMG0J-03rFo", name: "自我認同小故事", kind: "學客語，聽故事", art: "star",
+    full: "自我認同小故事｜你也有自己獨特的光（客語海陸腔）",
+    quiz: [
+      { q: "毛毛蟲阿青為什麼躲在葉子底下哭？", a: ["找不到食物", "被蝴蝶欺負", "擔心跟不上大家"], ok: 3 },
+      { q: "客語「噭」是什麼意思？", a: ["笑", "哭", "叫"], ok: 2 }
+    ] }
+];
+/* ================= 以下不需要修改 ================= */
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+const NS = "http://www.w3.org/2000/svg";
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+/* 每一站的代表色 */
+const COLORS = ["#d1382c", "#1f7f4c", "#b95000", "#1f5fbf", "#c2257a", "#6b3fb5", "#0b7a80", "#946000"];
+const BRIGHT = ["#e8483b", "#43b05c", "#f58a1f", "#3a86e8", "#e64a97", "#8b55d6", "#16a5a8", "#ffc928"];
+const colorOf = i => COLORS[i % COLORS.length];
+/* 花布大花 */
+const flower = (x, y, k, a, b, c, n = 6) => `<g transform="translate(${x} ${y}) scale(${k})">${Array.from({ length: n }, (_, i) => `<ellipse cy="-27" rx="17" ry="25" fill="${a}" transform="rotate(${i * 360 / n})"/>`).join("")}${Array.from({ length: n }, (_, i) => `<ellipse cy="-17" rx="8" ry="14" fill="${b}" transform="rotate(${i * 360 / n})"/>`).join("")}<circle r="10" fill="${c}"/></g>`;
+const leaf = (x, y, k, rot, a) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><path d="M0 0C-22-20-20-52 0-74 20-52 22-20 0 0z" fill="${a}"/><path d="M0-4V-62" stroke="#fff" stroke-opacity=".5" stroke-width="2.5"/></g>`;
+$("bloom").innerHTML = leaf(330, 60, 1.1, -70, "#43b05c") + leaf(440, 150, 1.2, -110, "#16a5a8") + leaf(300, 160, .9, -60, "#16a5a8") + leaf(250, 45, .8, -100, "#43b05c") + leaf(470, 95, 1, -20, "#43b05c")
+  + flower(400, 52, 1.35, "#e64a97", "#ffb3d6", "#ffc928") + flower(495, 135, 1.3, "#f58a1f", "#ffd98a", "#e8483b") + flower(355, 142, .95, "#ffc928", "#fff1b8", "#e8483b") + flower(290, 78, .62, "#fff", "#ffd3e6", "#ffc928", 5) + flower(490, 25, .6, "#8b55d6", "#d9c2ff", "#ffc928", 5) + flower(228, 128, .42, "#e8483b", "#ffb8a8", "#ffc928", 5);
+
+/* 進度 */
+const KEY = "guoling-walk-stamps";
+let stamps = new Set();
+try { stamps = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch {}
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify([...stamps])); } catch {} };
+const isDone = v => stamps.has(v.id);
+
+/* 插圖：200×150，底部中央站在路邊 */
+const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+const tree = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0h6v-18h-6z" fill="#7a5a43"/><circle cy="-30" r="17" fill="#4c8a5b"/><circle cx="-6" cy="-34" r="3" fill="#fff"/><circle cx="7" cy="-28" r="3" fill="#fff"/><circle cx="1" cy="-41" r="2.5" fill="#fff"/></g>`;
+const ART = {
+  street: rep(3, i => `<g transform="translate(${14 + i * 58} ${i % 2 ? 48 : 60})"><path d="M0 0h56v${i % 2 ? 102 : 90}H0z" fill="${["#b5533f", "#c96a50", "#a84a3a"][i]}"/><path d="M-4 0h64L52-16H4z" fill="#3a4252"/><path d="M9 14h14v20H9zM33 14h14v20H33z" fill="#f6e7cf"/><path d="M10 ${i % 2 ? 102 : 90}V66a18 18 0 0 1 36 0v${i % 2 ? 36 : 24}z" fill="#4b2a27"/><path d="M0 42h56v5H0z" fill="#f6e7cf"/></g>`) + `<circle cx="72" cy="104" r="7" fill="#c9304a"/><circle cx="130" cy="104" r="7" fill="#c9304a"/>`,
+  tea: `<path d="M22 58h138v82H22z" fill="#f3efe2"/><path d="M12 60L30 34h122l18 26z" fill="#2f6b46"/><path d="M62 34l10-16h38l10 16z" fill="#2f6b46"/>` + rep(6, i => `<path d="M${31 + i * 21} 70h14v18h-14z" fill="#7fb0a0"/>`) + `<path d="M80 140v-32h24v32z" fill="#2f6b46"/>` + rep(2, r => rep(8, i => `<circle cx="${6 + i * 27 + r * 12}" cy="${140 + r * 8}" r="${12 - r}" fill="${r ? "#5ea05f" : "#4c8a5b"}"/>`)),
+  field: `<path d="M34 60h112v62H34z" fill="#fff"/><path d="M28 50h124v12H28z" fill="#c9304a"/>` + rep(5, i => `<path d="M${43 + i * 20} 70h13v14h-13zM${43 + i * 20} 94h13v14h-13z" fill="#a9c8ea"/>`) + `<path d="M0 150c40-42 160-42 200 0z" fill="#e7c75a"/>` + rep(7, i => `<path d="M${22 + i * 26} 148q3-12 10-16" stroke="#b9952f" stroke-width="3" fill="none"/>`) + `<path d="M172 146V64" stroke="#7a5a43" stroke-width="4"/><g transform="translate(172 62)"><path d="M0 0L0-24 16-12zM0 0L24 0 12 16zM0 0L0 24-16 12zM0 0L-24 0-12-16z" fill="#1d3f78"/><circle r="4" fill="#fff"/></g>`,
+  library: `<path d="M26 60h148v90H26z" fill="#f6e7cf"/><path d="M100 48C76 28 40 30 18 38v24c26-8 58-8 82 8 24-16 56-16 82-8V38c-22-8-58-10-82 10z" fill="#1d3f78"/><path d="M100 48v22" stroke="#a9c8ea" stroke-width="3"/><path d="M38 82h50v56H38zM112 82h50v56h-50z" fill="#7a5a43"/>` + rep(2, s => rep(2, r => rep(6, i => `<path d="M${42 + s * 74 + i * 7} ${87 + r * 27}h5v20h-5z" fill="${["#c9304a", "#a9c8ea", "#e7c75a", "#fff", "#4c8a5b"][(i + r + s) % 5]}"/>`))),
+  stage: `<path d="M20 30h160v104H20z" fill="#142d59"/><path d="M70 30L50 134h100L130 30z" fill="#fff3c4" opacity=".75"/><path d="M20 30h34c0 50-8 80-34 100zM180 30h-34c0 50 8 80 34 100z" fill="#c9304a"/><path d="M14 20h172v16H14z" fill="#e7c75a"/><path d="M8 134h184v16H8z" fill="#7a5a43"/>` + [[78, "#1d3f78"], [100, "#c9304a"], [122, "#2f6b46"]].map(([x, c]) => `<g transform="translate(${x} 134)"><path d="M-8 0v-20a8 8 0 0 1 16 0V0z" fill="${c}"/><path d="M-7-22L-13-36M7-22L13-36" stroke="${c}" stroke-width="4" stroke-linecap="round"/><circle cy="-35" r="8" fill="#f1c9a5"/><path d="M-8-36a8 8 0 0 1 16 0z" fill="#2b2320"/></g>`).join(""),
+  school: `<path d="M20 74h160v76H20z" fill="#fff"/><path d="M76 44h48v106H76z" fill="#e8eef7"/><path d="M70 36h60v10H70z" fill="#1d3f78"/><path d="M14 66h56v10H14zM130 66h56v10h-56z" fill="#1d3f78"/><circle cx="100" cy="64" r="11" fill="#fff" stroke="#1d3f78" stroke-width="3"/><path d="M100 57v7h5" stroke="#1d3f78" stroke-width="2.5" fill="none"/>` + rep(2, s => rep(2, i => rep(2, r => `<path d="M${28 + s * 108 + i * 20} ${84 + r * 28}h14v18h-14z" fill="#a9c8ea"/>`))) + `<path d="M88 150v-34a12 12 0 0 1 24 0v34z" fill="#c9304a"/>` + tree(14, 150, .8) + tree(188, 150, .8),
+  hill: `<path d="M-6 150C30 40 84 40 112 150z" fill="#4c8a5b"/><path d="M60 150C96 62 160 62 206 150z" fill="#6bab6d"/><path d="M84 150c8-30 40-34 38-62" stroke="#f6e7cf" stroke-width="7" fill="none"/><path d="M134 150v-44a13 13 0 0 1 26 0v44z" fill="#8b93a3"/><path d="M141 108h12M141 118h12M141 128h12" stroke="#fff" stroke-width="3"/>` + tree(40, 92, .7) + tree(62, 84, .6),
+  star: `<path d="M20 150c10-34 150-34 160 0z" fill="#4c8a5b"/><circle cx="100" cy="62" r="54" fill="#fff3c4"/><path d="M100 20l12 27 30 3-22 20 6 29-26-15-26 15 6-29-22-20 30-3z" fill="#e7b73a"/><g transform="translate(100 146)"><path d="M-11 0v-24a11 11 0 0 1 22 0V0z" fill="#1d3f78"/><circle cy="-40" r="11" fill="#f1c9a5"/><path d="M-11-41a11 11 0 0 1 22 0z" fill="#2b2320"/></g>`
+};
+
+/* 地圖背景：天空、花田、稻田、茶園、湖 */
+const cloud = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="#fff"><circle r="22"/><circle cx="26" cy="-10" r="27"/><circle cx="56" cy="0" r="21"/><path d="M-6 0h70v22H-6z"/><circle cx="-4" cy="6" r="16"/><circle cx="62" cy="7" r="15"/></g>`;
+const balloon = (x, y, k, a, b) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0-46c30 0 40 22 40 38C40 14 18 30 10 42h-20C-18 30-40 14-40-8c0-16 10-38 40-38z" fill="${a}"/><path d="M0-46c13 0 17 22 17 38C17 14 9 30 5 42H-5c-4-12-12-28-12-50 0-16 4-38 17-38z" fill="${b}"/><path d="M-8 42l2 12M8 42l-2 12" stroke="#7a5a43" stroke-width="2"/><path d="M-9 54H9v13H-9z" fill="#a8662f"/></g>`;
+function scene(M, h) {
+  const W = M.w, sm = W < 500, k = sm ? .5 : 1, L = -900, R = W + 900, PETAL = ["#e64a97", "#fff", "#ffc928", "#8b55d6", "#e8483b"];
+  const hill = (y, a, c) => `<path d="M${L} ${y}${Array.from({ length: 12 }, (_, i) => `q${(R - L) / 48} ${(i % 2 ? -1 : 1) * -a} ${(R - L) / 24} 0t${(R - L) / 24} 0`).join("")}V${y + 60 * k + a}H${L}z" fill="${c}"/>`;
+  const field = (x, y, rx, ry, c, line) => `<g><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>${[-.5, 0, .5].map(q => `<path d="M${x - rx * .8 * Math.sqrt(1 - q * q)} ${y + ry * q}q${rx * .8 * Math.sqrt(1 - q * q)} ${-ry * .3} ${rx * 1.6 * Math.sqrt(1 - q * q)} 0" stroke="${line}" stroke-width="${7 * k}" fill="none" stroke-linecap="round"/>`).join("")}</g>`;
+  const blossoms = (x, y, rx, ry, n) => Array.from({ length: n }, (_, i) => { const t = i * 2.4, q = Math.sqrt((i + .5) / n) * .88; return flower(x + Math.cos(t) * rx * q, y + Math.sin(t) * ry * q, (sm ? .13 : .2) * (1 + i % 3 * .18), PETAL[i % 5], PETAL[i % 5], i % 5 === 2 ? "#e8483b" : "#ffc928", 5); }).join("");
+  const meadow = (x, y, rx, ry, c, n) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>` + blossoms(x, y, rx, ry, n);
+  const lake = (x, y, rx, ry) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#4cc3ea"/>${[-.3, .15, .5].map((q, i) => `<path d="M${x - rx * .5 + i * rx * .2} ${y + ry * q}h${rx * .5}" stroke="#fff" stroke-width="${5 * k}" stroke-linecap="round"/>`).join("")}`;
+  const sky = `<path d="M${L} -10H${R}V${sm ? 120 : 170}H${L}z" fill="#8fd8ff"/>`;
+  if (sm) return sky + `<circle cx="196" cy="42" r="21" fill="#ffc928"/>` + cloud(30, 34, .5) + cloud(290, 26, .45) + hill(105, 26, "#7ccb74") + hill(128, 16, "#a9dc8c")
+    + meadow(190, 262, 130, 34, "#ffd0e3", 22) + field(200, 490, 130, 32, "#ffd84f", "#f0a92b") + lake(185, 712, 110, 28);
+  return sky + `<circle cx="605" cy="62" r="40" fill="#ffc928"/>` + cloud(90, 60, 1) + cloud(720, 48, .85) + cloud(1110, 70, 1) + cloud(-260, 80, 1.1) + cloud(1420, 60, 1.1)
+    + hill(150, 46, "#7ccb74") + hill(185, 26, "#a9dc8c") + balloon(312, 74, .95, "#e8483b", "#ffc928") + balloon(900, 72, .8, "#8b55d6", "#ff9ccb")
+    + meadow(300, 385, 195, 50, "#ffd0e3", 42) + field(642, 388, 130, 44, "#ffd84f", "#f0a92b") + lake(872, 392, 86, 34)
+    + field(-190, 400, 190, 60, "#7ccb74", "#43a05c") + meadow(1440, 430, 190, 70, "#e2d0ff", 40);
+}
+
+/* 地圖：電腦兩排、手機四排 */
+const small = matchMedia("(max-width: 820px)");
+let road, walker, at = 0, spots = [], timer;
+function drawMap() {
+  const per = small.matches ? 2 : 4, rows = Math.ceil(VIDEOS.length / per);
+  const M = small.matches
+    ? { w: 390, y0: 175, dy: 225, l: 70, r: 320, out: 62, t: 24, x: [100, 290] }
+    : { w: 1200, y0: 245, dy: 300, l: 130, r: 1060, out: 150, t: 38, x: [160, 455, 750, 1045] };
+  const h = M.y0 + M.dy * (rows - 1) + (small.matches ? 75 : 115), wave = small.matches ? 7 : 20;
+  let d = `M-900 ${M.y0}H${M.l}`, x = M.l;
+  for (let r = 0; r < rows; r++) {
+    const y = M.y0 + r * M.dy, to = r % 2 ? M.l : M.r, m = (x + to) / 2, k = (to - x) / 6, o = Math.sign(k) * M.out;
+    d += `C${x + k} ${y} ${m - k} ${y + wave} ${m} ${y + wave}C${m + k} ${y + wave} ${to - k} ${y} ${to} ${y}`;
+    if (r < rows - 1) d += `C${to + o} ${y} ${to + o} ${y + M.dy} ${to} ${y + M.dy}`;
+    else d += `H${r % 2 ? -900 : 2100}`;
+    x = to;
+  }
+  const t = M.t, s = small.matches ? .62 : 1;
+  const deco = small.matches
+    ? [[368, 60, .7], [20, 395, .7]]
+    : [[18, 120, 1.1], [310, 205, .9], [1180, 170, 1.2], [30, 420, 1.3], [320, 500, .9], [905, 505, .9], [1130, 640, 1.1], [605, 640, .8]];
+  const map = $("map");
+  map.style.aspectRatio = `${M.w}/${h}`;
+  map.innerHTML = `<svg viewBox="0 0 ${M.w} ${h}" aria-hidden="true">
+    ${scene(M, h)}
+    <g fill="none">
+      <path d="${d}" stroke="#142d59" stroke-width="${t * 1.26}"/><path d="${d}" stroke="#fff" stroke-width="${t * 1.12}"/>
+      <path d="${d}" stroke="#c9304a" stroke-width="${t * .86}"/><path id="road" d="${d}" stroke="#a9c8ea" stroke-width="${t * .4}"/>
+      <path d="${d}" stroke="#1d3f78" stroke-width="${t * .16}" stroke-dasharray="${14 * s} ${10 * s}"/></g>
+    ${deco.map(a => tree(...a)).join("")}</svg>`;
+  road = $("road");
+  const total = road.getTotalLength(), pts = [];
+  for (let i = 0; i <= 2400; i++) { const p = road.getPointAtLength(total * i / 2400); pts.push([p.x, p.y, total * i / 2400]); }
+  spots = VIDEOS.map((v, i) => {
+    const r = Math.floor(i / per), c = i % per, gx = M.x[r % 2 ? per - 1 - c : c], gy = M.y0 + r * M.dy;
+    const p = pts.reduce((a, b) => Math.hypot(b[0] - gx, b[1] - gy) < Math.hypot(a[0] - gx, a[1] - gy) ? b : a);
+    const b = el("button", "stop");
+    b.type = "button"; b.dataset.id = v.id; b.style.setProperty("--c", colorOf(i));
+    b.style.left = p[0] / M.w * 100 + "%"; b.style.top = (p[1] - t * .5) / h * 100 + "%";
+    b.innerHTML = `<svg class="art" viewBox="0 0 200 150" aria-hidden="true">${ART[v.art] || ART.school}</svg><span class="seal" aria-hidden="true">過嶺<br>走讀</span>`;
+    b.append(el("span", "tag", v.name));
+    b.onclick = () => walkTo(i, () => open(i));
+    map.append(b);
+    return p[2];
+  });
+  const top = document.createElementNS(NS, "svg");
+  top.setAttribute("viewBox", `0 0 ${M.w} ${h}`); top.setAttribute("aria-hidden", "true"); top.id = "walker";
+  top.innerHTML = `<g><g transform="scale(${small.matches ? .8 : 1.15})"><ellipse rx="15" ry="4" fill="#142d59" opacity=".35"/><path d="M-5-1v-12M5-1v-12" stroke="#2b2320" stroke-width="5" stroke-linecap="round"/><path d="M-13-11l4-25h18l4 25z" fill="#1d3f78" stroke="#fff" stroke-width="2"/><path d="M-3-36c1 10 7 12 12 13" stroke="#e7c75a" stroke-width="3" fill="none"/><circle cy="-46" r="12" fill="#f1c9a5" stroke="#fff" stroke-width="2"/><path d="M-12-47a12 12 0 0 1 24 0q-12-5-24 0z" fill="#2b2320"/><circle cx="-4" cy="-43" r="1.6" fill="#2b2320"/><circle cx="4" cy="-43" r="1.6" fill="#2b2320"/><path d="M-3-39q3 3 6 0" stroke="#2b2320" stroke-width="1.5" fill="none"/></g></g>`;
+  map.append(top);
+  walker = top.firstChild;
+  place(spots[at]);
+  paint();
+}
+function place(len, hop = 0) { const p = road.getPointAtLength(len); walker.setAttribute("transform", `translate(${p.x} ${p.y - hop})`); }
+function walkTo(i, then) {
+  cancelAnimationFrame(timer);
+  const from = spots[at], to = spots[i];
+  at = i;
+  if (calm.matches || from === to) { place(to); then(); return; }
+  const ms = Math.min(1300, 450 + Math.abs(to - from) * .5), t0 = performance.now();
+  (function tick(t) {
+    const k = Math.min(1, Math.max(0, (t - t0) / ms)), e = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
+    place(from + (to - from) * e, k < 1 ? Math.abs(Math.sin(t / 75)) * 5 : 0);
+    if (k < 1) timer = requestAnimationFrame(tick); else then();
+  })(t0);
+}
+
+/* 護照 */
+VIDEOS.forEach((v, i) => {
+  const b = el("button", "slot"), shot = el("span", "shot"), img = new Image(), seal = el("span", "seal");
+  b.type = "button"; b.dataset.id = v.id; b.style.setProperty("--c", colorOf(i));
+  img.alt = ""; img.loading = "lazy"; img.onerror = () => img.remove();
+  img.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+  seal.innerHTML = "過嶺<br>走讀"; seal.setAttribute("aria-hidden", "true");
+  shot.append(img);
+  b.append(shot, seal, el("span", "name", v.name), el("span", "kind", v.kind));
+  b.onclick = () => { at = i; place(spots[i]); open(i); };
+  $("pass").append(b);
+});
+function paint() {
+  const n = VIDEOS.filter(isDone).length;
+  $("count").textContent = `已蓋 ${n} / ${VIDEOS.length} 個章`;
+  document.querySelectorAll("[data-id]").forEach(b => {
+    const v = VIDEOS.find(x => x.id === b.dataset.id);
+    b.classList.toggle("done", isDone(v));
+    b.setAttribute("aria-label", v.name + (isDone(v) ? "，已蓋章" : "，尚未蓋章"));
+  });
+  $("award").hidden = n < VIDEOS.length;
+  $("reset").hidden = !n;
+}
+
+/* 播放與答題 */
+const dlg = $("player");
+let now = 0, step = 0;
+const setHash = h => history.replaceState(null, "", h || location.pathname + location.search);
+const nextStop = () => { for (let k = 1; k <= VIDEOS.length; k++) { const i = (now + k) % VIDEOS.length; if (!isDone(VIDEOS[i])) return i; } return -1; };
+
+function open(i) {
+  const v = VIDEOS[now = i], url = "https://youtu.be/" + v.id;
+  if (location.protocol === "file:") {
+    // 直接從電腦開啟檔案時，YouTube 不允許內嵌播放
+    const a = el("a", "btn", "在 YouTube 播放這支影片"); a.href = url; a.target = "_blank"; a.rel = "noopener";
+    $("screen").replaceChildren(a);
+  } else {
+    const f = el("iframe");
+    f.title = v.name; f.allowFullscreen = true;
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen; web-share";
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1`;
+    $("screen").replaceChildren(f);
+  }
+  dlg.style.setProperty("--c", colorOf(i));
+  $("yt").href = url;
+  $("copy").textContent = "複製連結";
+  $("big").hidden = !isDone(v); $("big").classList.remove("hit");
+  if (isDone(v)) { showQ(v, v.quiz.length - 1); settle(v); $("say").textContent = "這一站已經蓋過章了。"; }
+  else {
+    showQ(v, 0);
+    $("say").textContent = v.quiz.length > 1 ? `看完影片，答對 ${v.quiz.length} 題就能蓋章。` : "看完影片，選出正確答案就能蓋章。";
+    $("ptitle").textContent = v.name; $("next").hidden = true;
+  }
+  setHash("#v=" + v.id);
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+function showQ(v, n) {
+  step = n;
+  $("ask").textContent = (v.quiz.length > 1 ? `第 ${n + 1} 題：` : "") + v.quiz[n].q;
+  $("opts").replaceChildren(...v.quiz[n].a.map((text, k) => {
+    const b = el("button", "", text); b.type = "button";
+    b.onclick = () => answer(v, k, b);
+    return b;
+  }));
+}
+function settle(v) {
+  $("ptitle").textContent = v.full;
+  [...$("opts").children].forEach((b, k) => { b.disabled = true; b.className = k === v.quiz[step].ok - 1 ? "yes" : ""; });
+  $("next").hidden = false;
+  $("next").textContent = nextStop() < 0 ? "領取走讀證書" : "前往下一站";
+}
+function answer(v, k, b) {
+  if (k !== v.quiz[step].ok - 1) {
+    b.className = "no"; b.disabled = true;
+    $("say").textContent = "不是這個答案，再看一次影片找找看。";
+    return;
+  }
+  if (step < v.quiz.length - 1) {
+    showQ(v, step + 1);
+    $("say").textContent = "答對了！再答對這一題就能蓋章。";
+    $("opts").firstChild.focus();
+    return;
+  }
+  stamps.add(v.id); keep(); paint(); settle(v);
+  $("say").textContent = "答對了，蓋章！";
+  $("big").hidden = false; $("big").classList.add("hit"); confetti();
+  $("next").focus();
+}
+function tidy() { if (!dlg.open) { $("screen").replaceChildren(); setHash(""); } }
+const shut = () => { dlg.close(); tidy(); };
+$("next").onclick = () => {
+  const i = nextStop();
+  shut();
+  if (i < 0) { $("award").scrollIntoView({ block: "center" }); $("who").focus({ preventScroll: true }); return; }
+  const stop = document.querySelectorAll(".stop")[i];
+  stop.scrollIntoView({ block: "center" });
+  walkTo(i, () => open(i));
+};
+$("close").onclick = shut;
+dlg.onclick = e => { if (e.target === dlg) shut(); };
+dlg.onclose = tidy;
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); $("copy").textContent = "已複製連結"; }
+  catch { prompt("請複製這個連結：", location.href); }
+};
+
+/* 蓋章時撒彩帶 */
+function confetti() {
+  if (calm.matches || !dlg.animate) return;
+  const o = $("big").getBoundingClientRect(), x = o.left + o.width / 2, y = o.top + o.height / 2;
+  for (let i = 0; i < 44; i++) {
+    const p = el("i", "confetti"), a = Math.PI * (1 + Math.random()), d = 120 + Math.random() * 260;
+    p.style.cssText = `left:${x}px;top:${y}px;background:${BRIGHT[i % 8]}`;
+    dlg.append(p);
+    p.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${Math.cos(a) * d * 1.3}px,${Math.sin(a) * d}px) rotate(${Math.random() * 500}deg)`, opacity: 1, offset: .45, easing: "ease-in" }, { transform: `translate(${Math.cos(a) * d * 1.6}px,${Math.sin(a) * d + 420}px) rotate(${Math.random() * 1000}deg)`, opacity: 0 }], { duration: 1300 + Math.random() * 700, easing: "ease-out" }).onfinish = () => p.remove();
+  }
+}
+
+/* 清除：按兩次才會清除 */
+let sure;
+$("reset").onclick = () => {
+  const b = $("reset");
+  if (!sure) {
+    b.textContent = "確定要清除嗎？再按一次";
+    sure = setTimeout(() => { sure = 0; b.textContent = "清除全部印章"; }, 4000);
+    return;
+  }
+  clearTimeout(sure); sure = 0; b.textContent = "清除全部印章";
+  stamps.clear(); keep(); $("cert").hidden = $("save").hidden = true; $("who").value = ""; paint();
+};
+
+/* 證書 */
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const who = $("who").value.trim(); if (!who) return;
+  const c = $("cert"), g = c.getContext("2d"), W = 1600, F = '"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  const d = new Date(), day = `中華民國 ${d.getFullYear() - 1911} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`;
+  try { await Promise.race([document.fonts.load("60px Huninn", who + day + "走讀證書完成華客雙語走讀地圖全部站，看影片、答問題集滿個章。桃園市立過嶺國民中學" + VIDEOS.map(v => v.name).join("")), new Promise(r => setTimeout(r, 3000))]); } catch {}
+  const text = (s, x, y, size, color) => { g.font = `${size}px ${F}`; g.fillStyle = color; g.fillText(s, x, y); };
+  g.fillStyle = "#fff"; g.fillRect(0, 0, W, 1130);
+  g.fillStyle = "#1d3f78"; g.beginPath(); g.moveTo(0, 0); g.lineTo(W, 0); g.lineTo(W, 120); g.bezierCurveTo(1050, 330, 400, 330, 0, 210); g.fill();
+  for (const [col, w, dash] of [["#142d59", 58], ["#fff", 50], ["#c9304a", 38], ["#a9c8ea", 17], ["#1d3f78", 7, [16, 11]]]) {
+    g.beginPath(); g.moveTo(-20, 204); g.bezierCurveTo(400, 330, 1050, 330, W + 20, 112);
+    g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.stroke();
+  }
+  g.setLineDash([]);
+  g.textAlign = "center";
+  text("走讀證書", W / 2, 165, 104, "#fff");
+  text(who, W / 2, 480, 110, "#1b2740");
+  text(`完成華客雙語走讀地圖全部 ${VIDEOS.length} 站`, W / 2, 575, 46, "#1b2740");
+  VIDEOS.forEach((v, i) => {
+    const x = 290 + (i % 4) * 340, y = 690 + Math.floor(i / 4) * 160;
+    g.save(); g.translate(x, y); g.rotate((i % 3 - 1) * .1);
+    g.fillStyle = colorOf(i); g.beginPath(); g.arc(0, 0, 48, 0, 7); g.fill();
+    g.strokeStyle = "#fff"; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 41, 0, 7); g.stroke();
+    text("過嶺", 0, -4, 28, "#fff"); text("走讀", 0, 27, 28, "#fff");
+    g.restore();
+    text(v.name, x, y + 84, 28, colorOf(i));
+  });
+  text("桃園市立過嶺國民中學", W / 2, 1010, 44, "#1b2740");
+  text(day, W / 2, 1070, 32, "#52617d");
+  const bloom = (x, y, k, a, b, m) => { for (const [len, wd, off, col] of [[25, 17, 27, a], [14, 8, 17, b]]) for (let n = 0; n < 6; n++) { g.save(); g.translate(x, y); g.scale(k, k); g.rotate(n * Math.PI / 3); g.fillStyle = col; g.beginPath(); g.ellipse(0, -off, wd, len, 0, 0, 7); g.fill(); g.restore(); } g.fillStyle = m; g.beginPath(); g.arc(x, y, 10 * k, 0, 7); g.fill(); };
+  for (const [x, y, k, a, b, m] of [[70, 1050, 2, "#e64a97", "#ffb3d6", "#ffc928"], [205, 1085, 1.2, "#ffc928", "#fff1b8", "#e8483b"], [60, 905, 1, "#8b55d6", "#d9c2ff", "#ffc928"], [1530, 1050, 2, "#f58a1f", "#ffd98a", "#e8483b"], [1395, 1085, 1.2, "#16a5a8", "#b5ecec", "#ffc928"], [1540, 905, 1, "#e8483b", "#ffb8a8", "#ffc928"], [110, 80, 1.3, "#e64a97", "#ffb3d6", "#ffc928"], [1490, 70, 1.3, "#ffc928", "#fff1b8", "#e8483b"]]) bloom(x, y, k, a, b, m);
+  c.hidden = false;
+  c.toBlob(b => { $("save").href = URL.createObjectURL(b); $("save").hidden = false; });
+};
+
+drawMap();
+small.addEventListener("change", drawMap);
+function fromHash() {
+  const m = location.hash.match(/^#v=(.+)$/), i = m ? VIDEOS.findIndex(v => v.id === m[1]) : -1;
+  if (i >= 0) { at = i; place(spots[i]); open(i); }
+}
+addEventListener("hashchange", fromHash);
+fromHash();
+</script>
+</body>
+</html>
